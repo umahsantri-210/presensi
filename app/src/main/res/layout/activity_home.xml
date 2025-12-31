@@ -40,71 +40,86 @@
                     android:layout_marginStart="12dp" />
             </LinearLayout>
 
-            <!-- CARD PROFIL -->
+            <!-- ===================== -->
+            <!-- CARD PROFIL SISWA -->
+            <!-- ===================== -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
+                android:orientation="vertical"
+                android:background="@drawable/bg_border"
                 android:padding="16dp"
-                android:background="@android:drawable/dialog_holo_light_frame">
+                android:layout_marginBottom="20dp">
+
+                <!-- JENIS AKUN -->
+                <TextView
+                    android:id="@+id/tvJenisAkun"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="SISWA"
+                    android:textStyle="bold"
+                    android:textSize="16sp"
+                    android:textColor="@android:color/black"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginBottom="8dp" />
 
                 <!-- AVATAR -->
                 <ImageView
                     android:layout_width="100dp"
                     android:layout_height="100dp"
-                    android:src="@drawable/avatar_default" />
+                    android:src="@drawable/avatar_default"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginBottom="8dp" />
 
-                <!-- DATA SISWA -->
-                <LinearLayout
+                <!-- NAMA SISWA -->
+                <TextView
+                    android:id="@+id/tvNama"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Nama Siswa"
+                    android:textStyle="bold"
+                    android:textSize="18sp"
+                    android:textColor="@android:color/black"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginBottom="12dp" />
+
+                <!-- DATA DETAIL -->
+                <TableLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:layout_marginStart="16dp">
+                    android:stretchColumns="2">
 
-                    <TextView
-                        android:id="@+id/tvNama"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Nama Siswa"
-                        android:textStyle="bold"
-                        android:textSize="16sp" />
+                    <TableRow>
+                        <TextView android:text="NIS" />
+                        <TextView android:text=" : " />
+                        <TextView android:id="@+id/tvNis" />
+                    </TableRow>
 
-                    <TextView
-                        android:id="@+id/tvNis"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="NIS :" />
+                    <TableRow>
+                        <TextView android:text="NISN" />
+                        <TextView android:text=" : " />
+                        <TextView android:id="@+id/tvNisn" />
+                    </TableRow>
 
-                    <TextView
-                        android:id="@+id/tvNisn"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="NISN :" />
+                    <TableRow>
+                        <TextView android:text="TTL" />
+                        <TextView android:text=" : " />
+                        <TextView android:id="@+id/tvTtl" />
+                    </TableRow>
 
-                    <TextView
-                        android:id="@+id/tvTtl"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="TTL :" />
+                    <TableRow>
+                        <TextView android:text="JK" />
+                        <TextView android:text=" : " />
+                        <TextView android:id="@+id/tvJk" />
+                    </TableRow>
 
-                    <TextView
-                        android:id="@+id/tvJk"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="JK :" />
+                    <TableRow>
+                        <TextView android:text="Kelas" />
+                        <TextView android:text=" : " />
+                        <TextView android:id="@+id/tvKelas" />
+                    </TableRow>
 
-                    <TextView
-                        android:id="@+id/tvKelas"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Kelas :" />
-
-                    <TextView
-                        android:id="@+id/tvJenisAkun"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Jenis Akun :" />
-                </LinearLayout>
+                </TableLayout>
             </LinearLayout>
 
             <!-- TOMBOL PRESENSI -->
@@ -112,7 +127,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:layout_marginTop="24dp"
+                android:layout_marginTop="16dp"
                 android:weightSum="2">
 
                 <Button

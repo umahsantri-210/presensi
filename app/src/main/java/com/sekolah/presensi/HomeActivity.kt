@@ -45,7 +45,7 @@ class HomeActivity : AppCompatActivity() {
             return
         }
 
-        // 🔥 PENTING: WAJIB action=profile
+        // 🔥 WAJIB action=profile
         val url = "$profileUrl?action=profile&nis=$nis"
 
         val request = Request.Builder()
@@ -85,14 +85,14 @@ class HomeActivity : AppCompatActivity() {
 
                         if (json.optString("status") == "success") {
 
+                            // ✅ ISI NILAI SAJA (LABEL DI XML)
                             tvNama.text = json.optString("nama", "-")
-                            tvNis.text = "NIS : ${json.optString("nis", "-")}"
-                            tvNisn.text = "NISN : ${json.optString("nisn", "-")}"
-                            tvTtl.text = "TTL : ${json.optString("ttl", "-")}"
-                            tvJk.text = "JK : ${json.optString("jk", "-")}"
-                            tvKelas.text = "Kelas : ${json.optString("kelas", "-")}"
-                            tvJenisAkun.text =
-                                "Jenis Akun : ${json.optString("jenis_akun", "-")}"
+                            tvNis.text = json.optString("nis", "-")
+                            tvNisn.text = json.optString("nisn", "-")
+                            tvTtl.text = json.optString("ttl", "-")
+                            tvJk.text = json.optString("jk", "-")
+                            tvKelas.text = json.optString("kelas", "-")
+                            tvJenisAkun.text = json.optString("jenis_akun", "-")
 
                             loading.visibility = View.GONE
                             content.visibility = View.VISIBLE
