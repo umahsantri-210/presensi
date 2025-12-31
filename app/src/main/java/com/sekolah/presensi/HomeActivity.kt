@@ -2,6 +2,9 @@ package com.sekolah.presensi
 
 import android.content.Intent
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.view.View
 import android.widget.Button
 import androidx.appcompat.app.AppCompatActivity
 
@@ -11,10 +14,17 @@ class HomeActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_home)
 
+        val loading = findViewById<View>(R.id.loadingLayout)
+        val content = findViewById<View>(R.id.homeContent)
         val btnLogout = findViewById<Button>(R.id.btnLogout)
 
-        btnLogout.setOnClickListener {
+        // SIMULASI PROSES (bisa ganti ambil data, gps, map, dll)
+        Handler(Looper.getMainLooper()).postDelayed({
+            loading.visibility = View.GONE
+            content.visibility = View.VISIBLE
+        }, 1500)
 
+        btnLogout.setOnClickListener {
             // HAPUS SESSION
             val pref = getSharedPreferences("session", MODE_PRIVATE)
             pref.edit().clear().apply()

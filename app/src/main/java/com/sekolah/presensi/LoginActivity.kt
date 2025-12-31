@@ -2,8 +2,8 @@ package com.sekolah.presensi
 
 import android.content.Intent
 import android.os.Bundle
-import android.text.method.PasswordTransformationMethod
 import android.text.method.HideReturnsTransformationMethod
+import android.text.method.PasswordTransformationMethod
 import android.view.View
 import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
@@ -27,7 +27,9 @@ class LoginActivity : AppCompatActivity() {
         val etPassword = findViewById<EditText>(R.id.etPassword)
         val ivToggle = findViewById<ImageView>(R.id.ivTogglePassword)
         val btnLogin = findViewById<Button>(R.id.btnLogin)
+        val loading = findViewById<View>(R.id.loginLoading)
 
+        // TOGGLE PASSWORD
         ivToggle.setOnClickListener {
             isPasswordVisible = !isPasswordVisible
             if (isPasswordVisible) {
@@ -51,11 +53,18 @@ class LoginActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
+            // 🔄 TAMPILKAN LOADING
+            loading.visibility = View.VISIBLE
+            btnLogin.isEnabled = false
+
             val url = "$loginUrl?nis=$nis&password=$password"
 
             val request = StringRequest(
                 Request.Method.GET, url,
                 { response ->
+                    loading.visibility = View.GONE
+                    btnLogin.isEnabled = true
+
                     val json = JSONObject(response)
                     if (json.getString("status") == "success") {
 
@@ -68,12 +77,18 @@ class LoginActivity : AppCompatActivity() {
                             .apply()
 
                         startActivity(Intent(this, HomeActivity::class.java))
+                        overridePendingTransition(
+                            android.R.anim.fade_in,
+                            android.R.anim.fade_out
+                        )
                         finish()
                     } else {
                         Toast.makeText(this, "Login gagal", Toast.LENGTH_SHORT).show()
                     }
                 },
                 {
+                    loading.visibility = View.GONE
+                    btnLogin.isEnabled = true
                     Toast.makeText(this, "Koneksi gagal", Toast.LENGTH_SHORT).show()
                 }
             )
