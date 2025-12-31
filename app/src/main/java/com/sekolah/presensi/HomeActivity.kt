@@ -2,13 +2,19 @@ package com.sekolah.presensi
 
 import android.content.Intent
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import android.view.View
 import android.widget.Button
+import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import okhttp3.*
+import org.json.JSONObject
+import java.io.IOException
 
 class HomeActivity : AppCompatActivity() {
+
+    private val profileUrl =
+        "https://script.google.com/macros/s/AKfycbze-lZvP00C_FcjdW_0gruomWPO7Td8pZvQgCx8GzmH1-aaGPc_Vh1AuyomFBXvxmw/exec"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -16,23 +22,116 @@ class HomeActivity : AppCompatActivity() {
 
         val loading = findViewById<View>(R.id.loadingLayout)
         val content = findViewById<View>(R.id.homeContent)
+
+        val tvNama = findViewById<TextView>(R.id.tvNama)
+        val tvNis = findViewById<TextView>(R.id.tvNis)
+        val tvNisn = findViewById<TextView>(R.id.tvNisn)
+        val tvTtl = findViewById<TextView>(R.id.tvTtl)
+        val tvJk = findViewById<TextView>(R.id.tvJk)
+        val tvKelas = findViewById<TextView>(R.id.tvKelas)
+        val tvJenisAkun = findViewById<TextView>(R.id.tvJenisAkun)
+
         val btnLogout = findViewById<Button>(R.id.btnLogout)
 
-        // SIMULASI PROSES (bisa ganti ambil data, gps, map, dll)
-        Handler(Looper.getMainLooper()).postDelayed({
-            loading.visibility = View.GONE
-            content.visibility = View.VISIBLE
-        }, 1500)
+        loading.visibility = View.VISIBLE
+        content.visibility = View.GONE
+
+        // 🔐 CEK SESSION
+        val pref = getSharedPreferences("session", MODE_PRIVATE)
+        val nis = pref.getString("nis", null)
+
+        if (nis.isNullOrEmpty()) {
+            logout()
+            return
+        }
+
+        // 🔥 PENTING: WAJIB action=profile
+        val url = "$profileUrl?action=profile&nis=$nis"
+
+        val request = Request.Builder()
+            .url(url)
+            .get()
+            .build()
+
+        OkHttpClient().newCall(request).enqueue(object : Callback {
+
+            override fun onFailure(call: Call, e: IOException) {
+                runOnUiThread {
+                    Toast.makeText(
+                        this@HomeActivity,
+                        "Gagal terhubung ke server",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    loading.visibility = View.GONE
+                }
+            }
+
+            override fun onResponse(call: Call, response: Response) {
+                val result = response.body?.string()
+
+                runOnUiThread {
+                    try {
+                        if (result.isNullOrEmpty()) {
+                            Toast.makeText(
+                                this@HomeActivity,
+                                "Response kosong",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                            loading.visibility = View.GONE
+                            return@runOnUiThread
+                        }
+
+                        val json = JSONObject(result)
+
+                        if (json.optString("status") == "success") {
+
+                            tvNama.text = json.optString("nama", "-")
+                            tvNis.text = "NIS : ${json.optString("nis", "-")}"
+                            tvNisn.text = "NISN : ${json.optString("nisn", "-")}"
+                            tvTtl.text = "TTL : ${json.optString("ttl", "-")}"
+                            tvJk.text = "JK : ${json.optString("jk", "-")}"
+                            tvKelas.text = "Kelas : ${json.optString("kelas", "-")}"
+                            tvJenisAkun.text =
+                                "Jenis Akun : ${json.optString("jenis_akun", "-")}"
+
+                            loading.visibility = View.GONE
+                            content.visibility = View.VISIBLE
+
+                        } else {
+                            Toast.makeText(
+                                this@HomeActivity,
+                                json.optString("message", "Data profil tidak valid"),
+                                Toast.LENGTH_SHORT
+                            ).show()
+                            logout()
+                        }
+
+                    } catch (e: Exception) {
+                        Toast.makeText(
+                            this@HomeActivity,
+                            "Gagal membaca data",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                        logout()
+                    }
+                }
+            }
+        })
 
         btnLogout.setOnClickListener {
-            // HAPUS SESSION
-            val pref = getSharedPreferences("session", MODE_PRIVATE)
-            pref.edit().clear().apply()
-
-            // KEMBALI KE LOGIN
-            val intent = Intent(this, LoginActivity::class.java)
-            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-            startActivity(intent)
+            logout()
         }
+    }
+
+    private fun logout() {
+        getSharedPreferences("session", MODE_PRIVATE)
+            .edit()
+            .clear()
+            .apply()
+
+        val intent = Intent(this, LoginActivity::class.java)
+        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+        startActivity(intent)
+        finish()
     }
 }

@@ -3,33 +3,148 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <!-- KONTEN HOME -->
-    <LinearLayout
+    <!-- ===================== -->
+    <!-- KONTEN HOME (UTAMA) -->
+    <!-- ===================== -->
+    <ScrollView
         android:id="@+id/homeContent"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:gravity="center"
-        android:padding="24dp"
-        android:visibility="gone">
+        android:visibility="gone"
+        android:padding="16dp">
 
-        <TextView
-            android:id="@+id/tvWelcome"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="SELAMAT DATANG"
-            android:textSize="22sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="24dp" />
-
-        <Button
-            android:id="@+id/btnLogout"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="LOGOUT" />
-    </LinearLayout>
+            android:orientation="vertical">
 
+            <!-- HEADER -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="16dp">
+
+                <ImageView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/logo_sekolah" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Beranda"
+                    android:textStyle="bold"
+                    android:textSize="20sp"
+                    android:layout_marginStart="12dp" />
+            </LinearLayout>
+
+            <!-- CARD PROFIL -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="16dp"
+                android:background="@android:drawable/dialog_holo_light_frame">
+
+                <!-- AVATAR -->
+                <ImageView
+                    android:layout_width="100dp"
+                    android:layout_height="100dp"
+                    android:src="@drawable/avatar_default" />
+
+                <!-- DATA SISWA -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginStart="16dp">
+
+                    <TextView
+                        android:id="@+id/tvNama"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Nama Siswa"
+                        android:textStyle="bold"
+                        android:textSize="16sp" />
+
+                    <TextView
+                        android:id="@+id/tvNis"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="NIS :" />
+
+                    <TextView
+                        android:id="@+id/tvNisn"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="NISN :" />
+
+                    <TextView
+                        android:id="@+id/tvTtl"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="TTL :" />
+
+                    <TextView
+                        android:id="@+id/tvJk"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="JK :" />
+
+                    <TextView
+                        android:id="@+id/tvKelas"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Kelas :" />
+
+                    <TextView
+                        android:id="@+id/tvJenisAkun"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Jenis Akun :" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- TOMBOL PRESENSI -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="24dp"
+                android:weightSum="2">
+
+                <Button
+                    android:id="@+id/btnMasuk"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="PRESENSI MASUK" />
+
+                <Button
+                    android:id="@+id/btnPulang"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="8dp"
+                    android:text="PRESENSI PULANG" />
+            </LinearLayout>
+
+            <!-- LOGOUT -->
+            <Button
+                android:id="@+id/btnLogout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="LOGOUT"
+                android:layout_marginTop="24dp" />
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- ===================== -->
     <!-- LOADING -->
+    <!-- ===================== -->
     <LinearLayout
         android:id="@+id/loadingLayout"
         android:layout_width="match_parent"

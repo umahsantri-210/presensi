@@ -29,7 +29,7 @@ class LoginActivity : AppCompatActivity() {
         val btnLogin = findViewById<Button>(R.id.btnLogin)
         val loading = findViewById<View>(R.id.loginLoading)
 
-        // TOGGLE PASSWORD
+        // 👁 TOGGLE PASSWORD
         ivToggle.setOnClickListener {
             isPasswordVisible = !isPasswordVisible
             if (isPasswordVisible) {
@@ -45,15 +45,15 @@ class LoginActivity : AppCompatActivity() {
         }
 
         btnLogin.setOnClickListener {
-            val nis = etNis.text.toString()
-            val password = etPassword.text.toString()
+
+            val nis = etNis.text.toString().trim()
+            val password = etPassword.text.toString().trim()
 
             if (nis.isEmpty() || password.isEmpty()) {
                 Toast.makeText(this, "NIS dan Password wajib diisi", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
-            // 🔄 TAMPILKAN LOADING
             loading.visibility = View.VISIBLE
             btnLogin.isEnabled = false
 
@@ -62,34 +62,43 @@ class LoginActivity : AppCompatActivity() {
             val request = StringRequest(
                 Request.Method.GET, url,
                 { response ->
+
                     loading.visibility = View.GONE
                     btnLogin.isEnabled = true
 
-                    val json = JSONObject(response)
-                    if (json.getString("status") == "success") {
+                    try {
+                        val json = JSONObject(response)
 
-                        val pref = getSharedPreferences("session", MODE_PRIVATE)
-                        pref.edit()
-                            .putBoolean("isLogin", true)
-                            .putString("nis", json.getString("nis"))
-                            .putString("nama", json.getString("nama"))
-                            .putString("kelas", json.getString("kelas"))
-                            .apply()
+                        if (json.optString("status") == "success") {
 
-                        startActivity(Intent(this, HomeActivity::class.java))
-                        overridePendingTransition(
-                            android.R.anim.fade_in,
-                            android.R.anim.fade_out
-                        )
-                        finish()
-                    } else {
-                        Toast.makeText(this, "Login gagal", Toast.LENGTH_SHORT).show()
+                            val pref = getSharedPreferences("session", MODE_PRIVATE)
+                            pref.edit()
+                                .putString("nis", json.optString("nis"))
+                                .apply()
+
+                            startActivity(Intent(this, HomeActivity::class.java))
+                            finish()
+
+                        } else {
+                            Toast.makeText(
+                                this,
+                                json.optString("message", "Login gagal"),
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        }
+
+                    } catch (e: Exception) {
+                        Toast.makeText(
+                            this,
+                            "Response server tidak valid",
+                            Toast.LENGTH_SHORT
+                        ).show()
                     }
                 },
                 {
                     loading.visibility = View.GONE
                     btnLogin.isEnabled = true
-                    Toast.makeText(this, "Koneksi gagal", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, "Koneksi ke server gagal", Toast.LENGTH_SHORT).show()
                 }
             )
 
