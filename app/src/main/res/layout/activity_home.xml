@@ -63,7 +63,7 @@
                     android:layout_gravity="center_horizontal"
                     android:layout_marginBottom="8dp" />
 
-                <!-- AVATAR (WAJIB ADA ID) -->
+                <!-- AVATAR -->
                 <ImageView
                     android:id="@+id/imgAvatar"
                     android:layout_width="100dp"
@@ -123,7 +123,9 @@
                 </TableLayout>
             </LinearLayout>
 
-            <!-- TOMBOL PRESENSI -->
+            <!-- ===================== -->
+            <!-- TOMBOL PRESENSI (2 BARIS, SIMETRIS, CENTER) -->
+            <!-- ===================== -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -134,24 +136,34 @@
                 <Button
                     android:id="@+id/btnMasuk"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="56dp"
                     android:layout_weight="1"
-                    android:text="PRESENSI MASUK" />
+                    android:text="PRESENSI\nMASUK"
+                    android:textAllCaps="false"
+                    android:textSize="14sp"
+                    android:gravity="center"
+                    android:lineSpacingExtra="2dp"
+                    android:layout_marginEnd="8dp" />
 
                 <Button
                     android:id="@+id/btnPulang"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="56dp"
                     android:layout_weight="1"
-                    android:layout_marginStart="8dp"
-                    android:text="PRESENSI PULANG" />
+                    android:text="PRESENSI\nPULANG"
+                    android:textAllCaps="false"
+                    android:textSize="14sp"
+                    android:gravity="center"
+                    android:lineSpacingExtra="2dp"
+                    android:layout_marginStart="8dp" />
             </LinearLayout>
+
 
             <!-- LOGOUT -->
             <Button
                 android:id="@+id/btnLogout"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="48dp"
                 android:text="LOGOUT"
                 android:layout_marginTop="24dp" />
 
