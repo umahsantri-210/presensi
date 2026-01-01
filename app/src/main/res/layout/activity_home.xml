@@ -41,7 +41,7 @@
             </LinearLayout>
 
             <!-- ===================== -->
-            <!-- CARD PROFIL SISWA -->
+            <!-- CARD PROFIL -->
             <!-- ===================== -->
             <LinearLayout
                 android:layout_width="match_parent"
@@ -63,15 +63,16 @@
                     android:layout_gravity="center_horizontal"
                     android:layout_marginBottom="8dp" />
 
-                <!-- AVATAR -->
+                <!-- AVATAR (WAJIB ADA ID) -->
                 <ImageView
+                    android:id="@+id/imgAvatar"
                     android:layout_width="100dp"
                     android:layout_height="100dp"
                     android:src="@drawable/avatar_default"
                     android:layout_gravity="center_horizontal"
                     android:layout_marginBottom="8dp" />
 
-                <!-- NAMA SISWA -->
+                <!-- NAMA -->
                 <TextView
                     android:id="@+id/tvNama"
                     android:layout_width="wrap_content"

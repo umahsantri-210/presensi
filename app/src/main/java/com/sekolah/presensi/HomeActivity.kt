@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
+import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -22,6 +23,8 @@ class HomeActivity : AppCompatActivity() {
 
         val loading = findViewById<View>(R.id.loadingLayout)
         val content = findViewById<View>(R.id.homeContent)
+
+        val imgAvatar = findViewById<ImageView>(R.id.imgAvatar)
 
         val tvNama = findViewById<TextView>(R.id.tvNama)
         val tvNis = findViewById<TextView>(R.id.tvNis)
@@ -85,12 +88,31 @@ class HomeActivity : AppCompatActivity() {
 
                         if (json.optString("status") == "success") {
 
-                            // ✅ ISI NILAI SAJA (LABEL DI XML)
+                            val jkValue = json.optString("jk", "-")
+
+                            // =========================
+                            // 🖼️ AVATAR BERDASARKAN JK
+                            // =========================
+                            when (jkValue.lowercase()) {
+                                "l", "laki-laki", "laki laki" -> {
+                                    imgAvatar.setImageResource(R.drawable.avatar_pa)
+                                }
+                                "p", "perempuan" -> {
+                                    imgAvatar.setImageResource(R.drawable.avatar_pi)
+                                }
+                                else -> {
+                                    imgAvatar.setImageResource(R.drawable.avatar_default)
+                                }
+                            }
+
+                            // =========================
+                            // 📄 ISI DATA PROFIL
+                            // =========================
                             tvNama.text = json.optString("nama", "-")
                             tvNis.text = json.optString("nis", "-")
                             tvNisn.text = json.optString("nisn", "-")
                             tvTtl.text = json.optString("ttl", "-")
-                            tvJk.text = json.optString("jk", "-")
+                            tvJk.text = jkValue
                             tvKelas.text = json.optString("kelas", "-")
                             tvJenisAkun.text = json.optString("jenis_akun", "-")
 
