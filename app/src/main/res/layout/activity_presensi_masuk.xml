@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- ===================== -->
+        <!-- HEADER -->
+        <!-- ===================== -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Presensi Masuk"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:layout_gravity="center_horizontal" />
+
+        <TextView
+            android:id="@+id/tvTanggalJam"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="01 Januari 2026 • 07:00"
+            android:textSize="14sp"
+            android:layout_marginBottom="20dp"
+            android:layout_gravity="center_horizontal" />
+
+        <!-- ===================== -->
+        <!-- INFO PENGGUNA -->
+        <!-- ===================== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_border"
+            android:padding="16dp"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:id="@+id/tvNama"
+                android:text="Nama"
+                android:textStyle="bold"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/tvNis"
+                android:text="NIS"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/tvKelas"
+                android:text="Kelas"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/tvJenisAkun"
+                android:text="SISWA"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <!-- ===================== -->
+        <!-- LOKASI (MINI MAP) -->
+        <!-- ===================== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_border"
+            android:padding="16dp"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:text="Lokasi Presensi"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp" />
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="180dp">
+
+                <com.google.android.gms.maps.MapView
+                    android:id="@+id/mapView"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tvLokasi"
+                android:text="Lokasi belum diambil"
+                android:textSize="13sp"
+                android:layout_marginTop="8dp" />
+        </LinearLayout>
+
+        <!-- ===================== -->
+        <!-- FOTO SELFIE (AUTO) -->
+        <!-- ===================== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_border"
+            android:padding="16dp"
+            android:layout_marginBottom="20dp">
+
+            <TextView
+                android:text="Foto Selfie (Otomatis)"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp" />
+
+            <ImageView
+                android:id="@+id/imgFoto"
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:src="@drawable/ic_camera_placeholder"
+                android:scaleType="centerCrop" />
+
+        </LinearLayout>
+
+        <!-- ===================== -->
+        <!-- TOMBOL PRESENSI -->
+        <!-- ===================== -->
+        <Button
+            android:id="@+id/btnPresensiMasuk"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="PRESENSI MASUK"
+            android:textStyle="bold"
+            android:textSize="16sp" />
+
+    </LinearLayout>
+</ScrollView>
