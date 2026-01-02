@@ -1,112 +1,153 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="16dp"
+    android:fillViewport="true"
     tools:context=".PresensiMasukActivity">
 
-    <!-- ================= HEADER ================= -->
-    <RelativeLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:paddingBottom="12dp">
-
-        <!-- PANAH KEMBALI -->
-        <ImageView
-            android:id="@+id/btnBack"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:src="@android:drawable/ic_media_previous"
-            android:tint="@android:color/black"
-            android:layout_alignParentStart="true"
-            android:contentDescription="Kembali"/>
-
-        <!-- JUDUL -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Presensi Masuk"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            android:layout_centerHorizontal="true"/>
-    </RelativeLayout>
-
-    <!-- ================= INFO USER ================= -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="12dp"
-        android:background="@android:color/darker_gray"
-        android:layout_marginBottom="12dp">
+        android:padding="16dp">
 
+        <!-- ================= HEADER ================= -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="12dp">
+
+            <!-- PANAH KEMBALI -->
+            <ImageView
+                android:id="@+id/btnBack"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@android:drawable/ic_media_previous"
+                android:tint="@android:color/black"
+                android:layout_alignParentStart="true"
+                android:contentDescription="Kembali" />
+
+            <!-- JUDUL -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Presensi Masuk"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:layout_centerHorizontal="true" />
+        </RelativeLayout>
+
+        <!-- ================= INFO USER ================= -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="12dp"
+            android:background="@android:color/darker_gray"
+            android:layout_marginBottom="12dp">
+
+            <TextView
+                android:id="@+id/tvNama"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Nama: -"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvJenisAkun"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Jenis Akun: -" />
+
+            <TextView
+                android:id="@+id/tvTanggal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Tanggal" />
+
+            <TextView
+                android:id="@+id/tvJam"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Jam"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- ================= MINI MAP ================= -->
         <TextView
-            android:id="@+id/tvNama"
+            android:id="@+id/tvMapPlaceholder"
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:background="@android:color/holo_blue_light"
+            android:text="Mini Map (Lokasi)"
+            android:textColor="@android:color/white"
+            android:gravity="center"
+            android:layout_marginBottom="12dp" />
+
+        <!-- INFO LOKASI -->
+        <TextView
+            android:id="@+id/tvLokasi"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Lokasi: -"
+            android:padding="8dp"
+            android:textSize="14sp"
+            android:layout_marginBottom="12dp" />
+
+        <!-- ================= KAMERA SELFIE (DIKECILKAN) ================= -->
+        <androidx.camera.view.PreviewView
+            android:id="@+id/previewView"
+            android:layout_width="match_parent"
+            android:layout_height="180dp"
+            android:background="@android:color/black"
+            android:layout_marginBottom="16dp" />
+
+        <!-- ================= PILIHAN KONDISI ================= -->
+        <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Nama: -"
-            android:textStyle="bold"/>
+            android:text="Kondisi Kehadiran"
+            android:textStyle="bold"
+            android:layout_marginBottom="6dp" />
 
-        <TextView
-            android:id="@+id/tvJenisAkun"
+        <RadioGroup
+            android:id="@+id/rgKondisi"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Jenis Akun: SISWA"/>
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
 
-        <TextView
-            android:id="@+id/tvTanggal"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Tanggal"/>
+            <RadioButton
+                android:id="@+id/rbHadir"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Hadir"
+                android:checked="true" />
 
-        <TextView
-            android:id="@+id/tvJam"
-            android:layout_width="wrap_content"
+            <RadioButton
+                android:id="@+id/rbIzin"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Izin" />
+
+            <RadioButton
+                android:id="@+id/rbSakit"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Sakit" />
+        </RadioGroup>
+
+        <!-- ================= TOMBOL PRESENSI ================= -->
+        <Button
+            android:id="@+id/btnPresensiMasuk"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Jam"
-            android:textStyle="bold"/>
+            android:text="PRESENSI\nMASUK"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:textAllCaps="true" />
+
     </LinearLayout>
-
-    <!-- ================= MINI MAP ================= -->
-    <!-- NANTI DIGANTI OSM -->
-    <TextView
-        android:id="@+id/tvMapPlaceholder"
-        android:layout_width="match_parent"
-        android:layout_height="120dp"
-        android:background="@android:color/holo_blue_light"
-        android:text="Mini Map (Lokasi)"
-        android:textColor="@android:color/white"
-        android:gravity="center"
-        android:layout_marginBottom="12dp"/>
-
-    <!-- INFO LOKASI (GPS) -->
-    <TextView
-        android:id="@+id/tvLokasi"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Lokasi: -"
-        android:padding="8dp"
-        android:textSize="14sp"
-        android:layout_marginBottom="12dp"/>
-
-    <!-- ================= KAMERA SELFIE ================= -->
-    <androidx.camera.view.PreviewView
-        android:id="@+id/previewView"
-        android:layout_width="match_parent"
-        android:layout_height="220dp"
-        android:layout_marginBottom="16dp"/>
-
-    <!-- ================= TOMBOL PRESENSI ================= -->
-    <Button
-        android:id="@+id/btnPresensiMasuk"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="PRESENSI\nMASUK"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        android:gravity="center"
-        android:textAllCaps="true"/>
-
-</LinearLayout>
+</ScrollView>

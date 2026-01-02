@@ -18,6 +18,7 @@ import java.util.*
 
 class PresensiMasukActivity : AppCompatActivity() {
 
+    // ===== VIEW =====
     private lateinit var tvNama: TextView
     private lateinit var tvJenisAkun: TextView
     private lateinit var tvTanggal: TextView
@@ -26,20 +27,25 @@ class PresensiMasukActivity : AppCompatActivity() {
     private lateinit var btnPresensiMasuk: Button
     private lateinit var previewView: PreviewView
     private lateinit var btnBack: ImageView
+    private lateinit var rgKondisi: RadioGroup
 
+    // ===== CAMERA & LOCATION =====
     private lateinit var imageCapture: ImageCapture
     private val fusedLocationClient by lazy {
         LocationServices.getFusedLocationProviderClient(this)
     }
 
+    // ===== DATA =====
     private var latitude = 0.0
     private var longitude = 0.0
     private var jamMasuk = "-"
+    private var kondisiPresensi = "Hadir"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_presensi_masuk)
 
+        // ===== HUBUNGKAN VIEW =====
         tvNama = findViewById(R.id.tvNama)
         tvJenisAkun = findViewById(R.id.tvJenisAkun)
         tvTanggal = findViewById(R.id.tvTanggal)
@@ -48,8 +54,9 @@ class PresensiMasukActivity : AppCompatActivity() {
         btnPresensiMasuk = findViewById(R.id.btnPresensiMasuk)
         previewView = findViewById(R.id.previewView)
         btnBack = findViewById(R.id.btnBack)
+        rgKondisi = findViewById(R.id.rgKondisi)
 
-        // ===== AMBIL DATA DARI SESSION (INSTANT) =====
+        // ===== DATA SESSION (INSTANT, TANPA LOADING) =====
         val pref = getSharedPreferences("session", MODE_PRIVATE)
         val nama = pref.getString("nama", "-")
         val jenisAkun = pref.getString("jenis_akun", "-")
@@ -57,30 +64,56 @@ class PresensiMasukActivity : AppCompatActivity() {
         tvNama.text = "Nama: $nama"
         tvJenisAkun.text = "Jenis Akun: $jenisAkun"
 
+        // ===== PILIHAN KONDISI =====
+        rgKondisi.setOnCheckedChangeListener { _, checkedId ->
+            kondisiPresensi = when (checkedId) {
+                R.id.rbHadir -> "Hadir"
+                R.id.rbIzin -> "Izin"
+                R.id.rbSakit -> "Sakit"
+                else -> "Hadir"
+            }
+        }
+
         tampilkanTanggal()
         tampilkanJamRealtime()
         cekIzinLokasi()
         cekIzinKamera()
 
+        // ===== BACK KE HOME =====
         btnBack.setOnClickListener {
             startActivity(Intent(this, HomeActivity::class.java))
             finish()
         }
 
+        // ===== PRESENSI =====
         btnPresensiMasuk.setOnClickListener {
             Toast.makeText(
                 this,
-                "Presensi Masuk\n$nama\n$jenisAkun\nJam: $jamMasuk",
+                """
+                Presensi Masuk
+                Nama: $nama
+                Akun: $jenisAkun
+                Kondisi: $kondisiPresensi
+                Jam: $jamMasuk
+                """.trimIndent(),
                 Toast.LENGTH_LONG
             ).show()
+
+            // 🔜 NANTI: kirim ke Spreadsheet
         }
     }
 
+    // =====================
+    // TANGGAL
+    // =====================
     private fun tampilkanTanggal() {
         val sdf = SimpleDateFormat("dd MMMM yyyy", Locale("id", "ID"))
         tvTanggal.text = "Tanggal: ${sdf.format(Date())}"
     }
 
+    // =====================
+    // JAM REALTIME
+    // =====================
     private fun tampilkanJamRealtime() {
         val handler = Handler(Looper.getMainLooper())
         handler.post(object : Runnable {
@@ -92,24 +125,43 @@ class PresensiMasukActivity : AppCompatActivity() {
         })
     }
 
+    // =====================
+    // IZIN LOKASI
+    // =====================
     private fun cekIzinLokasi() {
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION)
-            != PackageManager.PERMISSION_GRANTED
+        if (ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.ACCESS_FINE_LOCATION
+            ) != PackageManager.PERMISSION_GRANTED
         ) {
-            ActivityCompat.requestPermissions(this,
-                arrayOf(Manifest.permission.ACCESS_FINE_LOCATION), 101)
+            ActivityCompat.requestPermissions(
+                this,
+                arrayOf(Manifest.permission.ACCESS_FINE_LOCATION),
+                101
+            )
         } else ambilLokasi()
     }
 
+    // =====================
+    // IZIN KAMERA
+    // =====================
     private fun cekIzinKamera() {
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
-            != PackageManager.PERMISSION_GRANTED
+        if (ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.CAMERA
+            ) != PackageManager.PERMISSION_GRANTED
         ) {
-            ActivityCompat.requestPermissions(this,
-                arrayOf(Manifest.permission.CAMERA), 102)
+            ActivityCompat.requestPermissions(
+                this,
+                arrayOf(Manifest.permission.CAMERA),
+                102
+            )
         } else startCamera()
     }
 
+    // =====================
+    // AMBIL LOKASI
+    // =====================
     @SuppressLint("MissingPermission")
     private fun ambilLokasi() {
         fusedLocationClient.lastLocation.addOnSuccessListener {
@@ -117,14 +169,20 @@ class PresensiMasukActivity : AppCompatActivity() {
                 latitude = it.latitude
                 longitude = it.longitude
                 tvLokasi.text = "Lat: $latitude\nLng: $longitude"
+            } else {
+                tvLokasi.text = "Lokasi tidak tersedia"
             }
         }
     }
 
+    // =====================
+    // CAMERA X (SELFIE)
+    // =====================
     private fun startCamera() {
         val providerFuture = ProcessCameraProvider.getInstance(this)
         providerFuture.addListener({
             val provider = providerFuture.get()
+
             val preview = Preview.Builder().build()
             preview.setSurfaceProvider(previewView.surfaceProvider)
 
