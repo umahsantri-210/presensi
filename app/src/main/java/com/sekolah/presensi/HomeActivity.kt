@@ -21,6 +21,9 @@ class HomeActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_home)
 
+        // =====================
+        // VIEW
+        // =====================
         val loading = findViewById<View>(R.id.loadingLayout)
         val content = findViewById<View>(R.id.homeContent)
 
@@ -34,12 +37,15 @@ class HomeActivity : AppCompatActivity() {
         val tvKelas = findViewById<TextView>(R.id.tvKelas)
         val tvJenisAkun = findViewById<TextView>(R.id.tvJenisAkun)
 
+        val btnPresensiMasuk = findViewById<Button>(R.id.btnPresensiMasuk)
         val btnLogout = findViewById<Button>(R.id.btnLogout)
 
         loading.visibility = View.VISIBLE
         content.visibility = View.GONE
 
+        // =====================
         // 🔐 CEK SESSION
+        // =====================
         val pref = getSharedPreferences("session", MODE_PRIVATE)
         val nis = pref.getString("nis", null)
 
@@ -48,7 +54,9 @@ class HomeActivity : AppCompatActivity() {
             return
         }
 
-        // 🔥 WAJIB action=profile
+        // =====================
+        // 🔥 AMBIL DATA PROFIL
+        // =====================
         val url = "$profileUrl?action=profile&nis=$nis"
 
         val request = Request.Builder()
@@ -90,24 +98,21 @@ class HomeActivity : AppCompatActivity() {
 
                             val jkValue = json.optString("jk", "-")
 
-                            // =========================
+                            // =====================
                             // 🖼️ AVATAR BERDASARKAN JK
-                            // =========================
+                            // =====================
                             when (jkValue.lowercase()) {
-                                "l", "laki-laki", "laki laki" -> {
+                                "l", "laki-laki", "laki laki" ->
                                     imgAvatar.setImageResource(R.drawable.avatar_pa)
-                                }
-                                "p", "perempuan" -> {
+                                "p", "perempuan" ->
                                     imgAvatar.setImageResource(R.drawable.avatar_pi)
-                                }
-                                else -> {
+                                else ->
                                     imgAvatar.setImageResource(R.drawable.avatar_default)
-                                }
                             }
 
-                            // =========================
+                            // =====================
                             // 📄 ISI DATA PROFIL
-                            // =========================
+                            // =====================
                             tvNama.text = json.optString("nama", "-")
                             tvNis.text = json.optString("nis", "-")
                             tvNisn.text = json.optString("nisn", "-")
@@ -140,6 +145,16 @@ class HomeActivity : AppCompatActivity() {
             }
         })
 
+        // =====================
+        // 👉 PRESENSI MASUK
+        // =====================
+        btnPresensiMasuk.setOnClickListener {
+            startActivity(Intent(this, PresensiMasukActivity::class.java))
+        }
+
+        // =====================
+        // LOGOUT
+        // =====================
         btnLogout.setOnClickListener {
             logout()
         }

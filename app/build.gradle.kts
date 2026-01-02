@@ -45,16 +45,23 @@ dependencies {
     implementation(libs.material)
     implementation(libs.androidx.activity)
     implementation(libs.androidx.constraintlayout)
+
+    // NETWORK
     implementation("com.android.volley:volley:1.2.1")
-
-
-    // HTTP CLIENT (WAJIB UNTUK GOOGLE SCRIPT)
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
 
-    // JSON PARSER
+    // JSON
     implementation("org.json:json:20240303")
 
-    // TESTING
+    // 📍 GPS LOCATION
+    implementation("com.google.android.gms:play-services-location:21.0.1")
+
+    // 📸 CAMERA X (SELFIE)
+    implementation("androidx.camera:camera-camera2:1.3.1")
+    implementation("androidx.camera:camera-lifecycle:1.3.1")
+    implementation("androidx.camera:camera-view:1.3.1")
+
+    // TEST
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
