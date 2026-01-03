@@ -71,9 +71,13 @@ class LoginActivity : AppCompatActivity() {
 
                         if (json.optString("status") == "success") {
 
+                            // ✅ SIMPAN SEMUA DATA KE SESSION
                             val pref = getSharedPreferences("session", MODE_PRIVATE)
                             pref.edit()
                                 .putString("nis", json.optString("nis"))
+                                .putString("nama", json.optString("nama"))
+                                .putString("kelas", json.optString("kelas"))
+                                .putString("jenis_akun", json.optString("jenis_akun"))
                                 .apply()
 
                             startActivity(Intent(this, HomeActivity::class.java))
