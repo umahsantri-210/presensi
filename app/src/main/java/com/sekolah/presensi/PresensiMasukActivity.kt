@@ -229,12 +229,31 @@ class PresensiMasukActivity : AppCompatActivity() {
                 val response = conn.inputStream.bufferedReader().readText()
 
                 runOnUiThread {
-                    Toast.makeText(this, "SERVER: $response", Toast.LENGTH_LONG).show()
+                    if (response.contains("SUCCESS")) {
+                        Toast.makeText(
+                            this,
+                            "Presensi sudah terekam",
+                            Toast.LENGTH_LONG
+                        ).show()
+
+                        btnPresensiMasuk.isEnabled = false
+                        btnPresensiMasuk.text = "SUDAH PRESENSI"
+                    } else {
+                        Toast.makeText(
+                            this,
+                            "Gagal presensi: $response",
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
                 }
 
             } catch (e: Exception) {
                 runOnUiThread {
-                    Toast.makeText(this, "ERROR: ${e.message}", Toast.LENGTH_LONG).show()
+                    Toast.makeText(
+                        this,
+                        "ERROR: ${e.message}",
+                        Toast.LENGTH_LONG
+                    ).show()
                 }
             }
         }.start()
