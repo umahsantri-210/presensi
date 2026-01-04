@@ -180,12 +180,19 @@ class PresensiMasukActivity : AppCompatActivity() {
 
     private fun startCamera() {
         val providerFuture = ProcessCameraProvider.getInstance(this)
+
         providerFuture.addListener({
             val provider = providerFuture.get()
-            val preview = Preview.Builder().build()
+
+            val preview = Preview.Builder()
+                .setTargetResolution(android.util.Size(640, 480)) // ✅ BATASI RESOLUSI
+                .build()
             preview.setSurfaceProvider(previewView.surfaceProvider)
 
-            imageCapture = ImageCapture.Builder().build()
+            imageCapture = ImageCapture.Builder()
+                .setTargetResolution(android.util.Size(640, 480)) // ✅ WAJIB
+                .setCaptureMode(ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY)
+                .build()
 
             provider.unbindAll()
             provider.bindToLifecycle(
@@ -194,8 +201,10 @@ class PresensiMasukActivity : AppCompatActivity() {
                 preview,
                 imageCapture
             )
+
         }, ContextCompat.getMainExecutor(this))
     }
+
 
     private fun kirimKeSpreadsheet(
         nis: String,

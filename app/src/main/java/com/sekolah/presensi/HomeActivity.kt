@@ -71,9 +71,9 @@ class HomeActivity : AppCompatActivity() {
                             val jk = json.optString("jk", "-")
 
                             when (jk.lowercase()) {
-                                "l", "laki-laki" -> imgAvatar.setImageResource(R.drawable.avatar_pa)
-                                "p", "perempuan" -> imgAvatar.setImageResource(R.drawable.avatar_pi)
-                                else -> imgAvatar.setImageResource(R.drawable.avatar_default)
+                                "l", "laki-laki" -> imgAvatar.setImageResource(android.R.drawable.sym_def_app_icon)
+                                "p", "perempuan" -> imgAvatar.setImageResource(android.R.drawable.sym_def_app_icon)
+                                else -> imgAvatar.setImageResource(android.R.drawable.sym_def_app_icon)
                             }
 
                             // ===== ISI UI =====
